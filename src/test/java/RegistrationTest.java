@@ -3,6 +3,7 @@ import org.junit.jupiter.api.Test;
 import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selectors.*;
 import static com.codeborne.selenide.Selenide.*;
+import static testData.TestData.*;
 
 public class RegistrationTest extends TestBase {
 
@@ -11,11 +12,11 @@ public class RegistrationTest extends TestBase {
         open("/automation-practice-form");
         $("#fixedban button[aria-label='Close']").shouldBe(visible).click();
 
-        $("#firstName").setValue("Auto");
-        $("#lastName").setValue("Test");
-        $("#userEmail").setValue("autotest@gmail.com");
-        $("#genterWrapper").$(byText("Female")).click();
-        $("#userNumber").setValue("9001431430");
+        $("#firstName").setValue(firstName);
+        $("#lastName").setValue(lastName);
+        $("#userEmail").setValue(userEmail);
+        $("#genterWrapper").$(byText(genderF)).click();
+        $("#userNumber").setValue(userNumber);
 
         $("#dateOfBirthInput").click();
         $(".react-datepicker__year-select").selectOptionContainingText("2000");
@@ -37,10 +38,10 @@ public class RegistrationTest extends TestBase {
         $("#submit").click();
 
         $("#example-modal-sizes-title-lg").shouldBe(visible).shouldHave(exactText("Thanks for submitting the form"));
-        $("#resultBody").$(byText("Student Name")).sibling(0).shouldHave(text("Auto Test"));
-        $("#resultBody").$(byText("Student Email")).sibling(0).shouldHave(text("autotest@gmail.com"));
-        $("#resultBody").$(byText("Gender")).sibling(0).shouldHave(text("Female"));
-        $("#resultBody").$(byText("Mobile")).sibling(0).shouldHave(text("9001431430"));
+        $("#resultBody").$(byText("Student Name")).sibling(0).shouldHave(text(firstName + " " + lastName));
+        $("#resultBody").$(byText("Student Email")).sibling(0).shouldHave(text(userEmail));
+        $("#resultBody").$(byText("Gender")).sibling(0).shouldHave(text(genderF));
+        $("#resultBody").$(byText("Mobile")).sibling(0).shouldHave(text(userNumber));
         $("#resultBody").$(byText("Date of Birth")).sibling(0).shouldHave(text("11 Jul 2000"));
         $("#resultBody").$(byText("Subjects")).sibling(0).shouldHave(text("Arts"));
         $("#resultBody").$(byText("Hobbies")).sibling(0).shouldHave(text("Sports, Music"));
@@ -54,17 +55,17 @@ public class RegistrationTest extends TestBase {
         open("/automation-practice-form");
         $("#fixedban button[aria-label='Close']").shouldBe(visible).click();
 
-        $("#firstName").setValue("Auto");
-        $("#lastName").setValue("Test");
-        $("#genterWrapper").$(byText("Male")).click();
-        $("#userNumber").setValue("9001431430");
+        $("#firstName").setValue(firstName);
+        $("#lastName").setValue(lastName);
+        $("#genterWrapper").$(byText(genderM)).click();
+        $("#userNumber").setValue(userNumber);
         $("#submit").scrollTo().click();
 
         $("#example-modal-sizes-title-lg").shouldBe(visible).shouldHave(exactText("Thanks for submitting the form"));
-        $("#resultBody").$(byText("Student Name")).sibling(0).shouldHave(text("Auto Test"));
+        $("#resultBody").$(byText("Student Name")).sibling(0).shouldHave(text(firstName + " " + lastName));
         $("#resultBody").$(byText("Student Email")).sibling(0).shouldHave(text("-"));
-        $("#resultBody").$(byText("Gender")).sibling(0).shouldHave(text("Male"));
-        $("#resultBody").$(byText("Mobile")).sibling(0).shouldHave(text("9001431430"));
+        $("#resultBody").$(byText("Gender")).sibling(0).shouldHave(text(genderM));
+        $("#resultBody").$(byText("Mobile")).sibling(0).shouldHave(text(userNumber));
         $("#resultBody").$(byText("Date of Birth")).sibling(0).shouldHave(text("-"));
         $("#resultBody").$(byText("Subjects")).sibling(0).shouldHave(text("-"));
         $("#resultBody").$(byText("Hobbies")).sibling(0).shouldHave(text("-"));
@@ -78,9 +79,9 @@ public class RegistrationTest extends TestBase {
         open("/automation-practice-form");
         $("#fixedban button[aria-label='Close']").shouldBe(visible).click();
         $("#userNumber").setValue("900143143");
-        $("#firstName").setValue("Auto");
-        $("#lastName").setValue("Test");
-        $("#genterWrapper").$(byText("Male")).click();
+        $("#firstName").setValue(firstName);
+        $("#lastName").setValue(lastName);
+        $("#genterWrapper").$(byText(genderM)).click();
 
 //        Проверка, что в поле помещается только 10 смволов?
 //        $("input[id=userNumber]").setValue("90014314301");
@@ -96,9 +97,9 @@ public class RegistrationTest extends TestBase {
         open("/automation-practice-form");
         $("#fixedban button[aria-label='Close']").shouldBe(visible).click();
         $("#userNumber").setValue("900143143h");
-        $("#firstName").setValue("Auto");
-        $("#lastName").setValue("Test");
-        $("#genterWrapper").$(byText("Male")).click();
+        $("#firstName").setValue(firstName);
+        $("#lastName").setValue(lastName);
+        $("#genterWrapper").$(byText(genderM)).click();
 
         $("#submit").scrollTo().click();
         $("#formError").shouldBe(visible)
