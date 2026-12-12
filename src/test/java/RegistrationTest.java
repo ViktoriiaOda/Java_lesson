@@ -32,35 +32,35 @@ public class RegistrationTest extends TestBase {
         $("#userNumber").setValue(userNumber);
 
         $("#dateOfBirthInput").click();
-        $(".react-datepicker__year-select").selectOptionContainingText("2000");
-        $(".react-datepicker__month-select").selectOptionContainingText("July");
-        $("#datepickerDays").$(byText("11")).click();
+        $(".react-datepicker__year-select").selectOptionContainingText(year);
+        $(".react-datepicker__month-select").selectOptionContainingText(month);
+        $("#datepickerDays").$(byText(day)).click();
 
         $("#subjectsWrapper").click();
-        $$("#subjectsDropdown div").findBy(text("Arts")).scrollTo().click();
-        $("#hobbiesWrapper").$(byText("Sports")).click();
-        $("#hobbiesWrapper").$(byText("Music")).click();
-        $("input[type='file']").uploadFromClasspath("foto.jpg");
+        $$("#subjectsDropdown div").findBy(text(subjectArts)).scrollTo().click();
+        $("#hobbiesWrapper").$(byText(hobbiesSports)).click();
+        $("#hobbiesWrapper").$(byText(hobbiesMusic)).click();
+        $("input[type='file']").uploadFromClasspath(picture);
 
-        $("#currentAddress").setValue("Первая строка\nВторая строка\nТретья строка\nСтрока №4");
+        $("#currentAddress").setValue(userAddress);
         $("#state").click();
-        $$("#stateCity-wrapper").findBy(text("Haryana")).click();
-        $("#city").click();
-        $$("#stateCity-wrapper").findBy(text("Karnal")).click();
+        $("#stateCity-wrapper").$(byText(userStateHaryana)).click();
+        $("#city").click() ;
+        $("#stateCity-wrapper").$(byText(userCityKarnal)).click();
 
         $("#submit").click();
 
-        $("#example-modal-sizes-title-lg").shouldBe(visible).shouldHave(exactText("Thanks for submitting the form"));
+        $("#example-modal-sizes-title-lg").shouldBe(visible).shouldHave(exactText(messageSubmitting));
         $("#resultBody").$(byText("Student Name")).sibling(0).shouldHave(text(firstName + " " + lastName));
         $("#resultBody").$(byText("Student Email")).sibling(0).shouldHave(text(userEmail));
         $("#resultBody").$(byText("Gender")).sibling(0).shouldHave(text(Gender.FEMALE.getValue()));
         $("#resultBody").$(byText("Mobile")).sibling(0).shouldHave(text(userNumber));
-        $("#resultBody").$(byText("Date of Birth")).sibling(0).shouldHave(text("11 Jul 2000"));
-        $("#resultBody").$(byText("Subjects")).sibling(0).shouldHave(text("Arts"));
-        $("#resultBody").$(byText("Hobbies")).sibling(0).shouldHave(text("Sports, Music"));
-        $("#resultBody").$(byText("Picture")).sibling(0).shouldHave(text("foto.jpg"));
-        $("#resultBody").$(byText("Address")).sibling(0).shouldHave(text("Первая строка Вторая строка Третья строка Строка №4"));
-        $("#resultBody").$(byText("State and City")).sibling(0).shouldHave(text("Haryana Panipat"));
+        $("#resultBody").$(byText("Date of Birth")).sibling(0).shouldHave(text(day + " " + month.substring(0,3) + " " + year));
+        $("#resultBody").$(byText("Subjects")).sibling(0).shouldHave(text(subjectArts));
+        $("#resultBody").$(byText("Hobbies")).sibling(0).shouldHave(text(hobbiesSports + ", " + hobbiesMusic));
+        $("#resultBody").$(byText("Picture")).sibling(0).shouldHave(text(picture));
+        $("#resultBody").$(byText("Address")).sibling(0).shouldHave(text(userAddress));
+        $("#resultBody").$(byText("State and City")).sibling(0).shouldHave(text(userStateHaryana + " " + userCityKarnal));
     }
 
     @Test
@@ -79,17 +79,16 @@ public class RegistrationTest extends TestBase {
         $("#userNumber").setValue(userNumber);
         $("#submit").scrollTo().click();
 
-        $("#example-modal-sizes-title-lg").shouldBe(visible).shouldHave(exactText("Thanks for submitting the form"));
+        $("#example-modal-sizes-title-lg").shouldBe(visible).shouldHave(exactText(messageSubmitting));
         $("#resultBody").$(byText("Student Name")).sibling(0).shouldHave(text(firstName + " " + lastName));
-        $("#resultBody").$(byText("Student Email")).sibling(0).shouldHave(text("-"));
+        $("#resultBody").$(byText("Student Email")).sibling(0).shouldHave(text(dash));
         $("#resultBody").$(byText("Gender")).sibling(0).shouldHave(text(Gender.MALE.getValue()));
         $("#resultBody").$(byText("Mobile")).sibling(0).shouldHave(text(userNumber));
-        $("#resultBody").$(byText("Date of Birth")).sibling(0).shouldHave(text("-"));
-        $("#resultBody").$(byText("Subjects")).sibling(0).shouldHave(text("-"));
-        $("#resultBody").$(byText("Hobbies")).sibling(0).shouldHave(text("-"));
-        $("#resultBody").$(byText("Picture")).sibling(0).shouldHave(text("-"));
-        $("#resultBody").$(byText("Address")).sibling(0).shouldHave(text("-"));
-        $("#resultBody").$(byText("State and City")).sibling(0).shouldHave(text("-"));
+        $("#resultBody").$(byText("Date of Birth")).sibling(0).shouldHave(text(dash));
+        $("#resultBody").$(byText("Subjects")).sibling(0).shouldHave(text(dash));
+        $("#resultBody").$(byText("Picture")).sibling(0).shouldHave(text(dash));
+        $("#resultBody").$(byText("Address")).sibling(0).shouldHave(text(dash));
+        $("#resultBody").$(byText("State and City")).sibling(0).shouldHave(text(dash));
     }
 
     @ValueSource(strings = {
@@ -107,8 +106,7 @@ public class RegistrationTest extends TestBase {
         $("#genterWrapper").$(byText(Gender.MALE.getValue())).click();
 
         $("#submit").scrollTo().click();
-        $("#formError").shouldBe(visible)
-                .shouldHave(exactText("Please fill required fields and enter a valid 10-digit mobile number."));
+        $("#formError").shouldBe(visible).shouldHave(exactText(errorMessage));
     }
 
     @EnumSource(Gender.class)
@@ -132,7 +130,6 @@ public class RegistrationTest extends TestBase {
         $("#fixedban button[aria-label='Close']").shouldBe(visible).click();
 
         $("#submit").scrollTo().click();
-        $("#formError").shouldBe(visible)
-                .shouldHave(exactText("Please fill required fields and enter a valid 10-digit mobile number."));
+        $("#formError").shouldBe(visible).shouldHave(exactText(errorMessage));
     }
 }
