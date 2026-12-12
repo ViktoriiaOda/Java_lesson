@@ -1,4 +1,4 @@
-package testData;
+package tests.testData;
 
 public class TestData {
     public static String firstName = "Auto";

@@ -1,4 +1,4 @@
-package testData;
+package tests.testData;
 
 public enum Gender {
     MALE("Male"),
