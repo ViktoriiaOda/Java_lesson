@@ -1,6 +1,7 @@
 package pages;
 
 import com.codeborne.selenide.SelenideElement;
+import pages.components.CalendarComponent;
 
 import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Condition.visible;
@@ -8,6 +9,7 @@ import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.*;
 
 public class RegistrationPage {
+    CalendarComponent calendar = new CalendarComponent();
 
     private SelenideElement firstNameInput = $("#firstName");
     private SelenideElement lastNameInput = $("#lastName");
@@ -20,7 +22,7 @@ public class RegistrationPage {
     private SelenideElement citySelect = $("#city");
     private SelenideElement stateCityContainer = $("#stateCity-wrapper");
     private SelenideElement hobbiesWrapper = $("#hobbiesWrapper");
-
+    private SelenideElement dateOfBirthInput = $("#dateOfBirthInput");
     private SelenideElement submitBtn = $("#submit");
     private SelenideElement formError = element("#formError");
 
@@ -72,10 +74,8 @@ public class RegistrationPage {
     }
 
     public RegistrationPage selectBirth(String year, String month, String day) {
-        $("#dateOfBirthInput").click();
-        $(".react-datepicker__year-select").selectOptionContainingText(year);
-        $(".react-datepicker__month-select").selectOptionContainingText(month);
-        $("#datepickerDays").$(byText(day)).click();
+        dateOfBirthInput.click();
+        calendar.setDate(year, month, day);
 
         return this;
     }
