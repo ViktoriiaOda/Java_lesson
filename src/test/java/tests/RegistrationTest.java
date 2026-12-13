@@ -9,9 +9,7 @@ import org.junit.jupiter.params.provider.EnumSource;
 import org.junit.jupiter.params.provider.ValueSource;
 import tests.testData.Gender;
 
-import static com.codeborne.selenide.Condition.*;
-import static com.codeborne.selenide.Selectors.*;
-import static com.codeborne.selenide.Selenide.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static tests.testData.TestData.*;
 
 @DisplayName("Тесты на форму регистрации")
@@ -24,45 +22,47 @@ public class RegistrationTest extends TestBase {
     })
     @DisplayName("Проверка успешной регистрации с заполнением всех полей")
     void successfulRegistrationAllFieldsTest() {
-        open("/automation-practice-form");
-        $("#fixedban button[aria-label='Close']").shouldBe(visible).click();
 
-        $("#firstName").setValue(firstName);
-        $("#lastName").setValue(lastName);
-        $("#userEmail").setValue(userEmail);
-        $("#genterWrapper").$(byText(Gender.FEMALE.getValue())).click();
-        $("#userNumber").setValue(userNumber);
+        registrationPage
+                .openPage()
+                .typeFirstName(firstName)
+                .typeLastName(lastName)
+                .typeUserEmail(userEmail)
+                .setGender(Gender.FEMALE.getValue())
+                .typeUserNumber(userNumber)
+                .selectBirth(year, month, day)
+                .subjectsWrapper(subjectArts)
+                .hobbiesWrapper(hobbiesSports)
+                .hobbiesWrapper(hobbiesMusic)
+                .fileInput(picture)
+                .typeAddress(userAddress)
+                .setState(userStateHaryana)
+                .setCity(userCityKarnal)
+                .pressSubmit();
 
-        $("#dateOfBirthInput").click();
-        $(".react-datepicker__year-select").selectOptionContainingText(year);
-        $(".react-datepicker__month-select").selectOptionContainingText(month);
-        $("#datepickerDays").$(byText(day)).click();
+        String ckeckFormSubmiting = registrationPage.formSubmiting();
+        String checkName = registrationPage.resultName();
+        String checkEmail = registrationPage.resultEmail();
+        String checkGender = registrationPage.resultGender();
+        String checkMobile = registrationPage.resultMobile();
+        String checkBirth = registrationPage.resultBirth();
+        String checkSubjects = registrationPage.resultSubjects();
+        String checkHobbies = registrationPage.resultHobbies();
+        String checkPicture = registrationPage.resultPicture();
+        String checkAddress = registrationPage.resultAddress();
+        String checkStateCity = registrationPage.resultStateCity();
 
-        $("#subjectsWrapper").click();
-        $$("#subjectsDropdown div").findBy(text(subjectArts)).scrollTo().click();
-        $("#hobbiesWrapper").$(byText(hobbiesSports)).click();
-        $("#hobbiesWrapper").$(byText(hobbiesMusic)).click();
-        $("input[type='file']").uploadFromClasspath(picture);
-
-        $("#currentAddress").setValue(userAddress);
-        $("#state").click();
-        $("#stateCity-wrapper").$(byText(userStateHaryana)).click();
-        $("#city").click() ;
-        $("#stateCity-wrapper").$(byText(userCityKarnal)).click();
-
-        $("#submit").click();
-
-        $("#example-modal-sizes-title-lg").shouldBe(visible).shouldHave(exactText(messageSubmitting));
-        $("#resultBody").$(byText("Student Name")).sibling(0).shouldHave(text(firstName + " " + lastName));
-        $("#resultBody").$(byText("Student Email")).sibling(0).shouldHave(text(userEmail));
-        $("#resultBody").$(byText("Gender")).sibling(0).shouldHave(text(Gender.FEMALE.getValue()));
-        $("#resultBody").$(byText("Mobile")).sibling(0).shouldHave(text(userNumber));
-        $("#resultBody").$(byText("Date of Birth")).sibling(0).shouldHave(text(day + " " + month.substring(0,3) + " " + year));
-        $("#resultBody").$(byText("Subjects")).sibling(0).shouldHave(text(subjectArts));
-        $("#resultBody").$(byText("Hobbies")).sibling(0).shouldHave(text(hobbiesSports + ", " + hobbiesMusic));
-        $("#resultBody").$(byText("Picture")).sibling(0).shouldHave(text(picture));
-        $("#resultBody").$(byText("Address")).sibling(0).shouldHave(text(userAddress));
-        $("#resultBody").$(byText("State and City")).sibling(0).shouldHave(text(userStateHaryana + " " + userCityKarnal));
+        assertEquals(ckeckFormSubmiting, messageSubmitting);
+        assertEquals(checkName, (firstName + " " + lastName));
+        assertEquals(checkEmail, userEmail);
+        assertEquals(checkGender, (Gender.FEMALE.getValue()));
+        assertEquals(checkMobile, userNumber);
+        assertEquals(checkBirth, (day + " " + month.substring(0, 3) + " " + year));
+        assertEquals(checkSubjects, subjectArts);
+        assertEquals(checkHobbies, (hobbiesSports + ", " + hobbiesMusic));
+        assertEquals(checkPicture, picture);
+        assertEquals(checkAddress, userAddress);
+        assertEquals(checkStateCity, (userStateHaryana + " " + userCityKarnal));
     }
 
     @Test
@@ -72,25 +72,37 @@ public class RegistrationTest extends TestBase {
     })
     @DisplayName("Проверка успешной регистрации с заполнением только обязательных полей")
     void successfulRegistrationRequiredFieldsTest() {
-        open("/automation-practice-form");
-        $("#fixedban button[aria-label='Close']").shouldBe(visible).click();
+        registrationPage
+                .openPage()
+                .typeFirstName(firstName)
+                .typeLastName(lastName)
+                .setGender(Gender.MALE.getValue())
+                .typeUserNumber(userNumber)
+                .pressSubmit();
 
-        $("#firstName").setValue(firstName);
-        $("#lastName").setValue(lastName);
-        $("#genterWrapper").$(byText(Gender.MALE.getValue())).click();
-        $("#userNumber").setValue(userNumber);
-        $("#submit").scrollTo().click();
+        String ckeckFormSubmiting = registrationPage.formSubmiting();
+        String checkName = registrationPage.resultName();
+        String checkEmail = registrationPage.resultEmail();
+        String checkGender = registrationPage.resultGender();
+        String checkMobile = registrationPage.resultMobile();
+        String checkBirth = registrationPage.resultBirth();
+        String checkSubjects = registrationPage.resultSubjects();
+        String checkHobbies = registrationPage.resultHobbies();
+        String checkPicture = registrationPage.resultPicture();
+        String checkAddress = registrationPage.resultAddress();
+        String checkStateCity = registrationPage.resultStateCity();
 
-        $("#example-modal-sizes-title-lg").shouldBe(visible).shouldHave(exactText(messageSubmitting));
-        $("#resultBody").$(byText("Student Name")).sibling(0).shouldHave(text(firstName + " " + lastName));
-        $("#resultBody").$(byText("Student Email")).sibling(0).shouldHave(text(dash));
-        $("#resultBody").$(byText("Gender")).sibling(0).shouldHave(text(Gender.MALE.getValue()));
-        $("#resultBody").$(byText("Mobile")).sibling(0).shouldHave(text(userNumber));
-        $("#resultBody").$(byText("Date of Birth")).sibling(0).shouldHave(text(dash));
-        $("#resultBody").$(byText("Subjects")).sibling(0).shouldHave(text(dash));
-        $("#resultBody").$(byText("Picture")).sibling(0).shouldHave(text(dash));
-        $("#resultBody").$(byText("Address")).sibling(0).shouldHave(text(dash));
-        $("#resultBody").$(byText("State and City")).sibling(0).shouldHave(text(dash));
+        assertEquals(ckeckFormSubmiting, messageSubmitting);
+        assertEquals(checkName, (firstName + " " + lastName));
+        assertEquals(checkEmail, dash);
+        assertEquals(checkGender, (Gender.MALE.getValue()));
+        assertEquals(checkMobile, userNumber);
+        assertEquals(checkBirth, dash);
+        assertEquals(checkSubjects, dash);
+        assertEquals(checkHobbies, dash);
+        assertEquals(checkPicture, dash);
+        assertEquals(checkAddress, dash);
+        assertEquals(checkStateCity, dash);
     }
 
     @ValueSource(strings = {
@@ -100,38 +112,38 @@ public class RegistrationTest extends TestBase {
     })
     @ParameterizedTest(name = "Для невалидного номера {0} должен отвечать ошибкой")
     void checkNumberOfDigitsMobileTest(String numberInvalid) {
-        open("/automation-practice-form");
-        $("#fixedban button[aria-label='Close']").shouldBe(visible).click();
-        $("#userNumber").setValue(numberInvalid);
-        $("#firstName").setValue(firstName);
-        $("#lastName").setValue(lastName);
-        $("#genterWrapper").$(byText(Gender.MALE.getValue())).click();
-
-        $("#submit").scrollTo().click();
-        $("#formError").shouldBe(visible).shouldHave(exactText(errorMessage));
+        String error = registrationPage
+                .openPage()
+                .typeUserNumber(numberInvalid)
+                .typeFirstName(firstName)
+                .typeLastName(lastName)
+                .setGender(Gender.MALE.getValue())
+                .pressSubmit()
+                .textFormError();
+        assertEquals(error, errorMessage);
     }
 
     @EnumSource(Gender.class)
     @ParameterizedTest(name = "Проверка заполнения пола значением {0}")
     void checkGenderTest(Gender gender) {
-        open("/automation-practice-form");
-        $("#fixedban button[aria-label='Close']").shouldBe(visible).click();
-        $("#userNumber").setValue(userNumber);
-        $("#firstName").setValue(firstName);
-        $("#lastName").setValue(lastName);
-        $("#genterWrapper").$(byText(gender.getValue())).click();
-
-        $("#submit").scrollTo().click();
-        $("#resultBody").$(byText("Gender")).sibling(0).shouldHave(text(gender.getValue()));
+        String checkGender = registrationPage
+                .openPage()
+                .typeUserNumber(userNumber)
+                .typeFirstName(firstName)
+                .typeLastName(lastName)
+                .setGender(gender.getValue())
+                .pressSubmit()
+                .resultGender();
+        assertEquals(checkGender, gender.getValue());
     }
 
     @Test
     @DisplayName("Проверка ошибки регистрации с незаполненными полями")
     void checkEmptyFieldsTest() {
-        open("/automation-practice-form");
-        $("#fixedban button[aria-label='Close']").shouldBe(visible).click();
-
-        $("#submit").scrollTo().click();
-        $("#formError").shouldBe(visible).shouldHave(exactText(errorMessage));
+        String error = registrationPage
+                .openPage()
+                .pressSubmit()
+                .textFormError();
+        assertEquals(error, errorMessage);
     }
 }
