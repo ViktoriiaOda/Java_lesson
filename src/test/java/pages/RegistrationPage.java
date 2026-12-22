@@ -26,7 +26,7 @@ public class RegistrationPage {
     private SelenideElement submitBtn = $("#submit");
     private SelenideElement formError = element("#formError");
 
-    private SelenideElement formSubmiting = $("#example-modal-sizes-title-lg").shouldBe(visible);
+    private SelenideElement formSubmiting = $("#example-modal-sizes-title-lg");
     private SelenideElement resultBody = $("#resultBody");
     private SelenideElement resultName = resultBody.$(byText("Student Name")).sibling(0);
     private SelenideElement resultEmail = resultBody.$(byText("Student Email")).sibling(0);
@@ -136,7 +136,7 @@ public class RegistrationPage {
     }
 
     public String formSubmiting() {
-        return formSubmiting.getText();
+        return formSubmiting.shouldBe(visible).getText();
     }
 
     public String resultName() {

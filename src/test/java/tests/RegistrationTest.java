@@ -1,9 +1,6 @@
 package tests;
 
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Tag;
-import org.junit.jupiter.api.Tags;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -61,7 +58,7 @@ public class RegistrationTest extends TestBase {
         assertEquals(checkSubjects, subjectArts);
         assertEquals(checkHobbies, (hobbiesSports + ", " + hobbiesMusic));
         assertEquals(checkPicture, picture);
-        assertEquals(checkAddress, userAddress);
+        assertEquals(checkAddress, userAddress.replace("\n", " "));
         assertEquals(checkStateCity, (userStateHaryana + " " + userCityKarnal));
     }
 
