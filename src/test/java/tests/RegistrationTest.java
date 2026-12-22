@@ -8,9 +8,25 @@ import tests.testData.Gender;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static tests.testData.TestData.*;
+import static utils.RandomUtils.*;
 
 @DisplayName("Тесты на форму регистрации")
 public class RegistrationTest extends TestBase {
+
+    String firstName,
+            lastName,
+            userEmail,
+            userNumber,
+            userAddress;
+
+    @BeforeEach
+    void prepareRandomDate() {
+        firstName = faker.name().firstName();
+        lastName = faker.name().lastName();
+        userEmail = getRandomEmail();
+        userNumber = getRandomPhone();
+        userAddress = faker.address().fullAddress();
+    }
 
     @Test
     @Tags({
@@ -58,7 +74,7 @@ public class RegistrationTest extends TestBase {
         assertEquals(checkSubjects, subjectArts);
         assertEquals(checkHobbies, (hobbiesSports + ", " + hobbiesMusic));
         assertEquals(checkPicture, picture);
-        assertEquals(checkAddress, userAddress.replace("\n", " "));
+        assertEquals(checkAddress, userAddress);
         assertEquals(checkStateCity, (userStateHaryana + " " + userCityKarnal));
     }
 
