@@ -74,7 +74,7 @@ public class RegistrationPage {
     }
 
     public RegistrationPage selectBirth(String year, String month, String day) {
-        dateOfBirthInput.click();
+        dateOfBirthInput.scrollTo().click();
         calendar.setDate(year, month, day);
 
         return this;
@@ -87,13 +87,13 @@ public class RegistrationPage {
     }
 
     public RegistrationPage hobbiesWrapper(String value) {
-        hobbiesWrapper.$(byText(value)).click();
+        hobbiesWrapper.$(byText(value)).scrollTo().click();
 
         return this;
     }
 
     public RegistrationPage subjectsWrapper(String value) {
-        $("#subjectsWrapper").click();
+        $("#subjectsWrapper").scrollTo().click();
         $$("#subjectsDropdown div").findBy(text(value)).scrollTo().click();
 
         return this;
@@ -106,13 +106,13 @@ public class RegistrationPage {
     }
 
     public RegistrationPage typeAddress(String value) {
-        addressTextArea.setValue(value);
+        addressTextArea.scrollTo().setValue(value);
 
         return this;
     }
 
     public RegistrationPage setState(String value) {
-        stateSelect.click();
+        stateSelect.scrollTo().click();
         stateCityContainer.$(byText(value)).click();
 
         return this;
@@ -123,6 +123,11 @@ public class RegistrationPage {
         stateCityContainer.$(byText(value)).click();
 
         return this;
+    }
+
+    public String cityBox() {
+        citySelect.click();
+        return stateCityContainer.scrollTo().getText().replace("\n" , " ");
     }
 
     public RegistrationPage pressSubmit() {

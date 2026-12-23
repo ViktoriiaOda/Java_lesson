@@ -2,6 +2,7 @@ package tests;
 
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.EnumSource;
 import org.junit.jupiter.params.provider.ValueSource;
 import tests.testData.Gender;
@@ -148,6 +149,21 @@ public class RegistrationTest extends TestBase {
                 .pressSubmit()
                 .resultGender();
         assertEquals(checkGender, gender.getValue());
+    }
+
+    @CsvSource(value = {
+            "NCR , Delhi Gurgaon Noida",
+            "Uttar Pradesh , Agra Lucknow Merrut",
+            "Haryana , Karnal Panipat",
+            "Rajasthan , Jaipur Jaiselmer"
+    })
+    @ParameterizedTest(name = "Для штата {0} должны быть города {1}")
+    void searchStateCityTest(String state, String city) {
+        String checkCity = registrationPage
+                .openPage()
+                .setState(state)
+                .cityBox();
+        assertEquals(checkCity, city);
     }
 
     @Test
