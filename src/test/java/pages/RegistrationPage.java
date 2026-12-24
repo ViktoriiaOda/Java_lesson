@@ -2,6 +2,7 @@ package pages;
 
 import com.codeborne.selenide.SelenideElement;
 import pages.components.CalendarComponent;
+import pages.components.ResultComponent;
 
 import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Condition.visible;
@@ -10,6 +11,7 @@ import static com.codeborne.selenide.Selenide.*;
 
 public class RegistrationPage {
     CalendarComponent calendar = new CalendarComponent();
+    ResultComponent result = new ResultComponent();
 
     private SelenideElement firstNameInput = $("#firstName");
     private SelenideElement lastNameInput = $("#lastName");
@@ -25,19 +27,7 @@ public class RegistrationPage {
     private SelenideElement dateOfBirthInput = $("#dateOfBirthInput");
     private SelenideElement submitBtn = $("#submit");
     private SelenideElement formError = element("#formError");
-
     private SelenideElement formSubmiting = $("#example-modal-sizes-title-lg");
-    private SelenideElement resultBody = $("#resultBody");
-    private SelenideElement resultName = resultBody.$(byText("Student Name")).sibling(0);
-    private SelenideElement resultEmail = resultBody.$(byText("Student Email")).sibling(0);
-    private SelenideElement resultGender = resultBody.$(byText("Gender")).sibling(0);
-    private SelenideElement resultMobile = resultBody.$(byText("Mobile")).sibling(0);
-    private SelenideElement resultBirth = resultBody.$(byText("Date of Birth")).sibling(0);
-    private SelenideElement resultSubjects = resultBody.$(byText("Subjects")).sibling(0);
-    private SelenideElement resultHobbies = resultBody.$(byText("Hobbies")).sibling(0);
-    private SelenideElement resultPicture = resultBody.$(byText("Picture")).sibling(0);
-    private SelenideElement resultAddress = resultBody.$(byText("Address")).sibling(0);
-    private SelenideElement resultStateCity = resultBody.$(byText("State and City")).sibling(0);
 
     public RegistrationPage() {
     }
@@ -145,43 +135,43 @@ public class RegistrationPage {
     }
 
     public String resultName() {
-        return resultName.getText();
+        return result.checkResult("Student Name");
     }
 
     public String resultEmail() {
-        return resultEmail.getText();
+        return result.checkResult("Student Email");
     }
 
     public String resultGender() {
-        return resultGender.getText();
+        return result.checkResult("Gender");
     }
 
     public String resultMobile() {
-        return resultMobile.getText();
+        return result.checkResult("Mobile");
     }
 
     public String resultBirth() {
-        return resultBirth.getText();
+        return result.checkResult("Date of Birth");
     }
 
     public String resultSubjects() {
-        return resultSubjects.getText();
+        return result.checkResult("Subjects");
     }
 
     public String resultHobbies() {
-        return resultHobbies.getText();
+        return result.checkResult("Hobbies");
     }
 
     public String resultPicture() {
-        return resultPicture.getText();
+        return result.checkResult("Picture");
     }
 
     public String resultAddress() {
-        return resultAddress.getText();
+        return result.checkResult("Address");
     }
 
     public String resultStateCity() {
-        return resultStateCity.getText();
+        return result.checkResult("State and City");
     }
 
 }
