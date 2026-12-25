@@ -5,11 +5,13 @@ import com.github.javafaker.Faker;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import pages.RegistrationPage;
+import pages.components.ResultComponent;
 
 import static com.codeborne.selenide.Selenide.closeWebDriver;
 
 public class TestBase {
     RegistrationPage registrationPage = new RegistrationPage();
+    ResultComponent result = new ResultComponent();
     Faker faker = new Faker();
 
     @BeforeAll

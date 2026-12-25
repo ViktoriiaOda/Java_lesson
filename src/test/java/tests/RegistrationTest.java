@@ -54,29 +54,17 @@ public class RegistrationTest extends TestBase {
                 .setCity(userCityKarnal)
                 .pressSubmit();
 
-        String ckeckFormSubmiting = registrationPage.formSubmiting();
-        String checkName = registrationPage.resultName();
-        String checkEmail = registrationPage.resultEmail();
-        String checkGender = registrationPage.resultGender();
-        String checkMobile = registrationPage.resultMobile();
-        String checkBirth = registrationPage.resultBirth();
-        String checkSubjects = registrationPage.resultSubjects();
-        String checkHobbies = registrationPage.resultHobbies();
-        String checkPicture = registrationPage.resultPicture();
-        String checkAddress = registrationPage.resultAddress();
-        String checkStateCity = registrationPage.resultStateCity();
-
-        assertEquals(ckeckFormSubmiting, messageSubmitting);
-        assertEquals(checkName, (firstName + " " + lastName));
-        assertEquals(checkEmail, userEmail);
-        assertEquals(checkGender, (Gender.FEMALE.getValue()));
-        assertEquals(checkMobile, userNumber);
-        assertEquals(checkBirth, (day + " " + month.substring(0, 3) + " " + year));
-        assertEquals(checkSubjects, subjectArts);
-        assertEquals(checkHobbies, (hobbiesSports + ", " + hobbiesMusic));
-        assertEquals(checkPicture, picture);
-        assertEquals(checkAddress, userAddress);
-        assertEquals(checkStateCity, (userStateHaryana + " " + userCityKarnal));
+        assertEquals(registrationPage.formSubmiting(), messageSubmitting);
+        result.checkResult("Student Name", (firstName + " " + lastName));
+        result.checkResult("Student Email", userEmail);
+        result.checkResult("Gender", (Gender.FEMALE.getValue()));
+        result.checkResult("Mobile", userNumber);
+        result.checkResult("Date of Birth", (day + " " + month.substring(0, 3) + " " + year));
+        result.checkResult("Subjects", subjectArts);
+        result.checkResult("Hobbies", (hobbiesSports + ", " + hobbiesMusic));
+        result.checkResult("Picture", picture);
+        result.checkResult("Address", userAddress);
+        result.checkResult("State and City", (userStateHaryana + " " + userCityKarnal));
     }
 
     @Test
@@ -94,29 +82,17 @@ public class RegistrationTest extends TestBase {
                 .typeUserNumber(userNumber)
                 .pressSubmit();
 
-        String ckeckFormSubmiting = registrationPage.formSubmiting();
-        String checkName = registrationPage.resultName();
-        String checkEmail = registrationPage.resultEmail();
-        String checkGender = registrationPage.resultGender();
-        String checkMobile = registrationPage.resultMobile();
-        String checkBirth = registrationPage.resultBirth();
-        String checkSubjects = registrationPage.resultSubjects();
-        String checkHobbies = registrationPage.resultHobbies();
-        String checkPicture = registrationPage.resultPicture();
-        String checkAddress = registrationPage.resultAddress();
-        String checkStateCity = registrationPage.resultStateCity();
-
-        assertEquals(ckeckFormSubmiting, messageSubmitting);
-        assertEquals(checkName, (firstName + " " + lastName));
-        assertEquals(checkEmail, dash);
-        assertEquals(checkGender, (Gender.MALE.getValue()));
-        assertEquals(checkMobile, userNumber);
-        assertEquals(checkBirth, dash);
-        assertEquals(checkSubjects, dash);
-        assertEquals(checkHobbies, dash);
-        assertEquals(checkPicture, dash);
-        assertEquals(checkAddress, dash);
-        assertEquals(checkStateCity, dash);
+        assertEquals(registrationPage.formSubmiting(), messageSubmitting);
+        result.checkResult("Student Name", (firstName + " " + lastName));
+        result.checkResult("Student Email", dash);
+        result.checkResult("Gender", (Gender.MALE.getValue()));
+        result.checkResult("Mobile", userNumber);
+        result.checkResult("Date of Birth", dash);
+        result.checkResult("Subjects", dash);
+        result.checkResult("Hobbies", dash);
+        result.checkResult("Picture", dash);
+        result.checkResult("Address", dash);
+        result.checkResult("State and City", dash);
     }
 
     @ValueSource(strings = {
@@ -140,15 +116,14 @@ public class RegistrationTest extends TestBase {
     @EnumSource(Gender.class)
     @ParameterizedTest(name = "Проверка заполнения пола значением {0}")
     void checkGenderTest(Gender gender) {
-        String checkGender = registrationPage
+        registrationPage
                 .openPage()
                 .typeUserNumber(userNumber)
                 .typeFirstName(firstName)
                 .typeLastName(lastName)
                 .setGender(gender.getValue())
-                .pressSubmit()
-                .resultGender();
-        assertEquals(checkGender, gender.getValue());
+                .pressSubmit();
+        result.checkResult("Gender", gender.getValue());
     }
 
     @CsvSource(value = {

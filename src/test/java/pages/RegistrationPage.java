@@ -2,7 +2,6 @@ package pages;
 
 import com.codeborne.selenide.SelenideElement;
 import pages.components.CalendarComponent;
-import pages.components.ResultComponent;
 
 import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Condition.visible;
@@ -11,7 +10,6 @@ import static com.codeborne.selenide.Selenide.*;
 
 public class RegistrationPage {
     CalendarComponent calendar = new CalendarComponent();
-    ResultComponent result = new ResultComponent();
 
     private SelenideElement firstNameInput = $("#firstName");
     private SelenideElement lastNameInput = $("#lastName");
@@ -132,46 +130,6 @@ public class RegistrationPage {
 
     public String formSubmiting() {
         return formSubmiting.shouldBe(visible).getText();
-    }
-
-    public String resultName() {
-        return result.checkResult("Student Name");
-    }
-
-    public String resultEmail() {
-        return result.checkResult("Student Email");
-    }
-
-    public String resultGender() {
-        return result.checkResult("Gender");
-    }
-
-    public String resultMobile() {
-        return result.checkResult("Mobile");
-    }
-
-    public String resultBirth() {
-        return result.checkResult("Date of Birth");
-    }
-
-    public String resultSubjects() {
-        return result.checkResult("Subjects");
-    }
-
-    public String resultHobbies() {
-        return result.checkResult("Hobbies");
-    }
-
-    public String resultPicture() {
-        return result.checkResult("Picture");
-    }
-
-    public String resultAddress() {
-        return result.checkResult("Address");
-    }
-
-    public String resultStateCity() {
-        return result.checkResult("State and City");
     }
 
 }
